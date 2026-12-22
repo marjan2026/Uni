@@ -1,0 +1,58 @@
+﻿
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "الرئيسية";
+}
+
+<!-- الواجهة الترحيبية -->
+<section class="welcome">
+    <h2>مرحباً بك في جامعتي</h2>
+
+    <img src="~/images/university.jpg"
+         alt="طلاب جامعيون في بيئة تعليمية"
+         class="hero-image" />
+
+    <p>
+        منصتك الجامعية لتنظيم محاضراتك،
+        ومتابعة واجباتك، ومعرفة مواعيد اختباراتك.
+    </p>
+
+    <a asp-page="/Page1">اكتشفي جدولك الدراسي</a>
+</section>
+
+<!-- قسم مميزات الموقع -->
+<section class="features">
+    <h2>كل أدواتك الجامعية في مكان واحد</h2>
+
+    <div class="features-container">
+
+        <article class="feature-card">
+            <h3>📅 الجدول الدراسي</h3>
+            <p>
+                نظمي محاضراتك وتعرّفي على مواعيد
+                دروسك خلال الأسبوع.
+            </p>
+            <a asp-page="/Page1">عرض الجدول</a>
+        </article>
+
+        <article class="feature-card">
+            <h3>📚 المهام والواجبات</h3>
+            <p>
+                تابعي واجباتك ومشاريعك الجامعية
+                وساعدي نفسك على تنظيم وقتك.
+            </p>
+            <a asp-page="/Page2">عرض المهام</a>
+        </article>
+
+        <article class="feature-card">
+            <h3>📝 الاختبارات والمواعيد</h3>
+            <p>
+                تعرّفي على مواعيد الاختبارات
+                والمواعيد النهائية لمهامك.
+            </p>
+            <a asp-page="/Page2">عرض المواعيد</a>
+        </article>
+
+    </div>
+</section>

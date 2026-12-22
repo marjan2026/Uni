@@ -1,0 +1,319 @@
+
+@page
+@model Page2Model
+@{
+    ViewData["Title"] = "المهام والاختبارات";
+
+}
+  <p>عدد الإشعارات: @Model.Notifications.Count</p>
+
+   <!-- نافذة الاحتفال -->
+<div id="celebrationBox" class="celebration-box">
+    <div class="celebration-content">
+        <div class="celebration-icon">🎉</div>
+        <h2>أحسنتِ! 🌟</h2>
+        <p>أنجزتِ مهمة جديدة بنجاح!</p>
+    </div>
+</div>
+  <!-- قسم الإشعارات -->
+@if (Model.Notifications.Count > 0)
+{
+    <section class="notifications-section">
+        <h2>🔔 تنبيهاتك</h2>
+
+        @foreach (var notification in Model.Notifications)
+        {
+            <div class="notification-card">
+                @notification
+            </div>
+        }
+    </section>
+}
+<!-- لوحة إنجاز الطالب -->
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <section class="progress-section">
+        <h2>📊 لوحة إنجاز الطالب</h2>
+
+        <div class="progress-stats">
+            <article>
+                <h3>📌 إجمالي الأنشطة</h3>
+                <p>@Model.TotalActivities</p>
+            </article>
+
+            <article>
+                <h3>✅ الأنشطة المكتملة</h3>
+                <p>@Model.CompletedActivities</p>
+            </article>
+
+            <article>
+                <h3>📝 الأنشطة المتبقية</h3>
+                <p>@Model.RemainingActivities</p>
+            </article>
+        </div>
+
+        <h3>نسبة الإنجاز: @Model.ProgressPercentage%</h3>
+
+        <div class="progress-bar">
+            <div class="progress-fill"
+                 style="width: @(Model.ProgressPercentage)%;">
+            </div>
+        </div>
+    </section>
+}
+<!-- نموذج إضافة مهمة أو اختبار -->
+<section>
+    <h2>➕ إضافة مهمة أو اختبار</h2>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <form method="post" asp-page-handler="Add">
+
+            <label asp-for="NewActivity.Title">العنوان:</label>
+            <input asp-for="NewActivity.Title"
+                   placeholder="اكتبي عنوان المهمة أو الاختبار"
+                   required />
+
+            <label asp-for="NewActivity.Description">الوصف:</label>
+            <textarea asp-for="NewActivity.Description"
+                      rows="3"
+                      placeholder="أضيفي وصفًا مختصرًا"></textarea>
+
+            <label asp-for="NewActivity.DueDate">التاريخ:</label>
+            <input asp-for="NewActivity.DueDate"
+                   type="date"
+                   required />
+
+            <label asp-for="NewActivity.Type">نوع النشاط:</label>
+            <select asp-for="NewActivity.Type" required>
+                <option value="">اختاري النوع</option>
+                <option value="Task">واجب أو مشروع</option>
+                <option value="Exam">اختبار</option>
+            </select>
+
+            <button type="submit">حفظ النشاط</button>
+
+            <div asp-validation-summary="All"></div>
+        </form>
+    }
+    else
+    {
+        <p>يجب تسجيل الدخول أولًا حتى تتمكني من إضافة مهامك واختباراتك.</p>
+        <a asp-page="/Account">تسجيل الدخول</a>
+    }
+</section>
+
+<!-- قسم الواجبات والمشاريع -->
+<section>
+    <h2>📚 الواجبات والمشاريع</h2>
+
+    @foreach (var task in Model.Tasks)
+    {
+        <article class="task-card">
+            <h3>📚 @task.Title</h3>
+            <p>@task.Description</p>
+
+            <p>
+                <strong>موعد التسليم:</strong>
+                @task.DueDate.ToString("dd/MM/yyyy")
+            </p>
+
+            <span class="task-status">@task.Status</span>
+
+            <!-- نموذج تعديل المهمة -->
+            <details>
+                <summary>تعديل المهمة</summary>
+
+                <form method="post" asp-page-handler="Edit">
+                    <input type="hidden"
+                           name="EditActivity.Id"
+                           value="@task.Id" />
+
+                    <label>عنوان المهمة:</label>
+                    <input name="EditActivity.Title"
+                           value="@task.Title"
+                           required />
+
+                    <label>الوصف:</label>
+                    <textarea name="EditActivity.Description">@task.Description</textarea>
+
+                    <label>موعد التسليم:</label>
+                    <input name="EditActivity.DueDate"
+                           type="date"
+                           value="@task.DueDate.ToString("yyyy-MM-dd")"
+                           required />
+
+                    <input type="hidden"
+                           name="EditActivity.Type"
+                           value="Task" />
+
+                    <label>الحالة:</label>
+                    <select name="EditActivity.Status">
+                        <option value="قيد الإنجاز"
+                                selected="@(task.Status == "قيد الإنجاز")">
+                            قيد الإنجاز
+                        </option>
+                        <option value="مكتملة"
+                                selected="@(task.Status == "مكتملة")">
+                            مكتملة
+                        </option>
+                    </select>
+
+                    <button type="submit">حفظ التعديلات</button>
+                </form>
+            </details>
+
+            <!-- حذف المهمة -->
+            <form method="post" asp-page-handler="Delete">
+                <input type="hidden" name="id" value="@task.Id" />
+                <button type="submit"
+                        onclick="return confirm('هل أنتِ متأكدة من حذف هذه المهمة؟')">
+                    حذف المهمة
+                </button>
+            </form>
+        </article>
+    }
+
+    @if (Model.Tasks.Count == 0)
+    {
+        <p>لا توجد واجبات أو مشاريع مضافة حتى الآن.</p>
+    }
+</section>
+
+<!-- قسم الاختبارات -->
+<section>
+    <h2>📝 مواعيد الاختبارات</h2>
+
+    @foreach (var exam in Model.Exams)
+    {
+        <article class="task-card">
+            <h3>📝 @exam.Title</h3>
+            <p>@exam.Description</p>
+
+            <p>
+                <strong>موعد الاختبار:</strong>
+                @exam.DueDate.ToString("dd/MM/yyyy")
+            </p>
+
+            <!-- نموذج تعديل الاختبار -->
+            <details>
+                <summary>تعديل الاختبار</summary>
+
+                <form method="post" asp-page-handler="Edit">
+                    <input type="hidden"
+                           name="EditActivity.Id"
+                           value="@exam.Id" />
+
+                    <label>عنوان الاختبار:</label>
+                    <input name="EditActivity.Title"
+                           value="@exam.Title"
+                           required />
+
+                    <label>الوصف:</label>
+                    <textarea name="EditActivity.Description">@exam.Description</textarea>
+
+                    <label>موعد الاختبار:</label>
+                    <input name="EditActivity.DueDate"
+                           type="date"
+                           value="@exam.DueDate.ToString("yyyy-MM-dd")"
+                           required />
+
+                    <input type="hidden"
+                           name="EditActivity.Type"
+                           value="Exam" />
+
+                    <input type="hidden"
+                           name="EditActivity.Status"
+                           value="@exam.Status" />
+
+                    <button type="submit">حفظ التعديلات</button>
+                </form>
+            </details>
+
+            <!-- حذف الاختبار -->
+            <form method="post" asp-page-handler="Delete">
+                <input type="hidden" name="id" value="@exam.Id" />
+                <button type="submit"
+                        onclick="return confirm('هل أنتِ متأكدة من حذف هذا الاختبار؟')">
+                    حذف الاختبار
+                </button>
+            </form>
+        </article>
+    }
+
+    @if (Model.Exams.Count == 0)
+    {
+        <p>لا توجد اختبارات مضافة حتى الآن.</p>
+    }
+</section>
+
+<!-- نموذج التواصل -->
+<section>
+     
+     @if (!string.IsNullOrEmpty(Model.ContactSuccess))
+{
+    <p class="success-message">
+        @Model.ContactSuccess
+    </p>
+}
+
+    <h2>💌 تواصلي معنا</h2>
+
+    <p>إذا كانت لديكِ ملاحظات أو استفسارات، أرسليها لنا.</p>
+
+     <form method="post" asp-page-handler="Contact">
+
+        
+<label asp-for="NewMessage.Name">الاسم:</label>
+<input asp-for="NewMessage.Name"
+       placeholder="اكتبي اسمك" required>
+
+<label asp-for="NewMessage.Email">البريد الإلكتروني:</label>
+<input asp-for="NewMessage.Email"
+       type="email" placeholder="example@email.com" required>
+
+<label asp-for="NewMessage.Subject">الموضوع:</label>
+<input asp-for="NewMessage.Subject"
+       placeholder="موضوع الرسالة" required>
+
+<label asp-for="NewMessage.Message">الرسالة:</label>
+<textarea asp-for="NewMessage.Message"
+          rows="5" placeholder="اكتبي رسالتك هنا"
+          required></textarea>
+ 
+
+        <button type="submit">إرسال الرسالة</button>
+    </form>
+</section>
+@if (Model.ShowCelebration)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const celebration = document.getElementById("celebrationBox");
+
+            if (celebration) {
+                celebration.style.display = "flex";
+
+                const colors = ["#6846A5", "#9A78D1", "#F2C94C", "#E879A9", "#6FCF97"];
+
+                for (let i = 0; i < 60; i++) {
+                    const piece = document.createElement("span");
+                    piece.className = "confetti";
+                    piece.style.left = Math.random() * 100 + "vw";
+                    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    piece.style.animationDelay = (Math.random() * 0.8) + "s";
+
+                    document.body.appendChild(piece);
+
+                    setTimeout(function () {
+                        piece.remove();
+                    }, 4000);
+                }
+
+                setTimeout(function () {
+                    celebration.style.display = "none";
+                }, 3000);
+            }
+        });
+    </script>
+}

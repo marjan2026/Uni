@@ -1,0 +1,65 @@
+
+@page
+@model Page1Model
+@{
+    ViewData["Title"] = "الجدول الدراسي";
+}
+
+<header>
+    <h2>📅 جدولي الأسبوعي</h2>
+    <p>نظّمي محاضراتك ووقتك بسهولة</p>
+</header>
+
+<main>
+    <section>
+        <h2>جدولي الأسبوعي</h2>
+
+        <p>هذا جدول تجريبي يمكنك تعديله حسب محاضراتك.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>اليوم</th>
+                    <th>المحاضرة الأولى</th>
+                    <th>المحاضرة الثانية</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td><span class="day-name">الأحد</span></td>
+                    <td>برمجة</td>
+                    <td>قواعد بيانات</td>
+                </tr>
+
+                <tr>
+                    <td><span class="day-name">الأثنين</span></td>
+                    <td>رياضيات</td>
+                    <td>تصميم مواقع</td>
+                </tr>
+
+                <tr>
+                    <td><span class="day-name">الثلاثاء</span></td>
+                    <td>قواعد بيانات</td>
+                    <td>برمجة</td>
+                </tr>
+
+                <tr>
+                    <td><span class="day-name">الأربعاء</span></td>
+                    <td>تصميم مواقع</td>
+                    <td>رياضيات</td>
+                </tr>
+
+                <tr>
+                    <td><span class="day-name">الخميس</span></td>
+                    <td>برمجة</td>
+                    <td>مشروع جامعي</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            <a asp-page="/Index" class="back-home">العودة إلى الصفحة الرئيسية</a>
+        </p>
+    </section>
+</main>

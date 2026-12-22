@@ -1,0 +1,128 @@
+
+@page
+@model Jameaty.Pages.AccountModel
+@{
+    ViewData["Title"] = "حساب الطالب";
+}
+
+<section class="account-section">
+
+    <div class="account-box" id="loginBox">
+       @if (TempData["SuccessMessage"] != null)
+{
+    <p style="color: green; text-align: center;">
+        @TempData["SuccessMessage"]
+    </p>
+}
+        <h1>مرحبًا بعودتك!</h1>
+
+        <p>سجّل دخولك للوصول إلى حسابك في جامعتي</p>
+
+        
+<form method="post" asp-page-handler="Login">
+
+    <div asp-validation-summary="All" style="color:red;"></div>
+
+    <label>اسم المستخدم</label>
+    <input asp-for="Login.UserName" type="text" placeholder="أدخل اسم المستخدم">
+
+    <label>كلمة المرور</label>
+    <input asp-for="Login.Password" type="password" placeholder="أدخل كلمة المرور">
+
+   <a href="#" onclick="showForgotPassword(); return false;">نسيت كلمة المرور؟</a>
+
+    <button type="submit">تسجيل الدخول</button>
+
+</form>
+
+
+        <p>ليس لديك حساب بعد؟</p>
+
+        <button type="button" onclick="showRegister()">
+            إنشاء حساب جديد
+        </button>
+
+    </div>
+
+     <div class="account-box" id="forgotPasswordBox" style="display:none;">
+
+    <h1>استعادة كلمة المرور</h1>
+
+    <p>أدخلي بريدك الإلكتروني لاستعادة كلمة المرور</p>
+
+    <form method="post" asp-page-handler="ForgotPassword">
+
+        <label>البريد الإلكتروني</label>
+        <input type="email" name="Email" placeholder="أدخلي بريدك الإلكتروني">
+
+        <button type="submit">إرسال</button>
+
+    </form>
+
+    <p>
+        <a href="#" onclick="showLogin(); return false;">العودة إلى تسجيل الدخول</a>
+    </p>
+
+</div>
+    <div class="account-box" id="registerBox" style="display:none;">
+
+        <h1>إنشاء حساب جديد</h1>
+
+        <p>أنشئ حسابك الجامعي في جامعتي</p>
+         
+<form method="post" asp-page-handler="Register">
+
+    <div asp-validation-summary="All" style="color:red;"></div>
+
+    <label>الاسم الكامل</label>
+    <input asp-for="Register.FullName" type="text" placeholder="أدخل اسمك الكامل">
+
+    <label>اسم المستخدم</label>
+    <input asp-for="Register.UserName" type="text" placeholder="اختر اسم مستخدم">
+
+    <label>الرقم الجامعي</label>
+    <input asp-for="Register.UniversityNumber" type="text" placeholder="أدخل رقمك الجامعي">
+
+    <label>البريد الإلكتروني</label>
+    <input asp-for="Register.Email" type="email" placeholder="أدخل بريدك الإلكتروني">
+
+    <label>كلمة المرور</label>
+    <input asp-for="Register.Password" type="password" placeholder="أنشئ كلمة مرور">
+
+    <label>تأكيد كلمة المرور</label>
+    <input asp-for="Register.ConfirmPassword" type="password" placeholder="أعد كتابة كلمة المرور">
+
+    <button type="submit">إنشاء الحساب</button>
+
+</form>
+
+
+        <p>لديك حساب بالفعل؟</p>
+
+        <button type="button" onclick="showLogin()">
+            العودة إلى تسجيل الدخول
+        </button>
+
+    </div>
+
+</section>
+
+<script>
+    function showRegister() {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("forgotPasswordBox").style.display = "none";
+        document.getElementById("registerBox").style.display = "block";
+    }
+
+    function showLogin() {
+        document.getElementById("registerBox").style.display = "none";
+        document.getElementById("forgotPasswordBox").style.display = "none";
+        document.getElementById("loginBox").style.display = "block";
+    }
+
+    function showForgotPassword() {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("registerBox").style.display = "none";
+        document.getElementById("forgotPasswordBox").style.display = "block";
+    }
+</script>
